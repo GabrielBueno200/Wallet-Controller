@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Build the entire project via Makefile"
+        },
+        {
+            "label": "clean",
+            "type": "shell",
+            "command": "make clean",
+            "problemMatcher": [],
+            "detail": "Remove object files and binary"
+        },
+        {
+            "label": "rebuild",
+            "type": "shell",
+            "command": "make clean && make",
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "detail": "Clean and rebuild everything"
+        },
+        {
+            "label": "run",
+            "type": "shell",
+            "command": "./wallet-controller",
+            "options": {
+                "env": {
+                    "DISPLAY": ":0"
+                }
+            },
+            "dependsOn": "build",
+            "problemMatcher": [],
+            "detail": "Build and run the application"
+        }
+    ]
+}
